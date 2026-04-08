@@ -1,0 +1,84 @@
+<section class="rec">
+  <header class="rec__head">
+    <p class="rec__badge">MOMS §3.2.1</p>
+    <h1 class="rec__title">Reconnaissance license application</h1>
+    <p class="rec__lead">
+      Submit a new reconnaissance license request. Data is persisted via the configured API adapter
+      (dummy in-memory store until a backend is connected).
+    </p>
+  </header>
+
+  @if (submitSuccessId(); as id) {
+    <div class="rec__banner rec__banner--ok" role="status">
+      Application submitted. Reference <strong>{{ id }}</strong>.
+    </div>
+  }
+
+  @if (submitError(); as err) {
+    <div class="rec__banner rec__banner--err" role="alert">{{ err }}</div>
+  }
+
+  <form class="rec__form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="rec__grid">
+      <label class="rec__field">
+        <span class="rec__label">Applicant full name</span>
+        <input class="rec__input" type="text" formControlName="applicantName" autocomplete="name" />
+        @if (form.controls.applicantName.touched && form.controls.applicantName.invalid) {
+          <span class="rec__err">Required</span>
+        }
+      </label>
+
+      <label class="rec__field">
+        <span class="rec__label">Company / organization</span>
+        <input class="rec__input" type="text" formControlName="companyName" autocomplete="organization" />
+        @if (form.controls.companyName.touched && form.controls.companyName.invalid) {
+          <span class="rec__err">Required</span>
+        }
+      </label>
+
+      <label class="rec__field rec__field--wide">
+        <span class="rec__label">Contact email</span>
+        <input class="rec__input" type="email" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <span class="rec__err">Valid email required</span>
+        }
+      </label>
+
+      <label class="rec__field rec__field--wide">
+        <span class="rec__label">Target region</span>
+        <input class="rec__input" type="text" formControlName="targetRegion" placeholder="e.g. Oromia — West Shewa" />
+        @if (form.controls.targetRegion.touched && form.controls.targetRegion.invalid) {
+          <span class="rec__err">Required</span>
+        }
+      </label>
+
+      <label class="rec__field">
+        <span class="rec__label">Proposed area (hectares)</span>
+        <input
+          class="rec__input"
+          type="number"
+          formControlName="proposedAreaHectares"
+          min="0.01"
+          step="0.01"
+        />
+        @if (form.controls.proposedAreaHectares.touched && form.controls.proposedAreaHectares.invalid) {
+          <span class="rec__err">Enter a positive area</span>
+        }
+      </label>
+
+      <label class="rec__field rec__field--wide">
+        <span class="rec__label">Mineral interest</span>
+        <textarea class="rec__textarea" rows="3" formControlName="mineralInterest"></textarea>
+        @if (form.controls.mineralInterest.touched && form.controls.mineralInterest.invalid) {
+          <span class="rec__err">Required</span>
+        }
+      </label>
+    </div>
+
+    <div class="rec__actions">
+      <button class="rec__btn rec__btn--primary" type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Submitting…' : 'Submit application' }}
+      </button>
+    </div>
+  </form>
+</section>

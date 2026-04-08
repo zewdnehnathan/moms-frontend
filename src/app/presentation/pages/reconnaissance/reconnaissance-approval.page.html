@@ -1,0 +1,105 @@
+<section class="rec-apr">
+  <header class="rec-apr__head">
+    <p class="rec-apr__badge">MOMS §3.2.2</p>
+    <h1 class="rec-apr__title">Reconnaissance license approval</h1>
+    <p class="rec-apr__lead">
+      Review submitted applications (dummy API). Approve or reject with an official note. Refresh to reload
+      the queue.
+    </p>
+    <button type="button" class="rec-apr__refresh" (click)="refresh()" [disabled]="loading()">
+      {{ loading() ? 'Loading…' : 'Refresh list' }}
+    </button>
+  </header>
+
+  @if (listError(); as le) {
+    <div class="rec-apr__banner rec-apr__banner--err" role="alert">{{ le }}</div>
+  }
+
+  @if (actionError(); as ae) {
+    <div class="rec-apr__banner rec-apr__banner--err" role="alert">{{ ae }}</div>
+  }
+
+  @if (loading() && rows().length === 0) {
+    <p class="rec-apr__muted">Loading applications…</p>
+  } @else if (!loading() && rows().length === 0) {
+    <p class="rec-apr__muted">No applications awaiting decision.</p>
+  } @else {
+    <div class="rec-apr__table-wrap">
+      <table class="rec-apr__table">
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            <th>Company</th>
+            <th>Region</th>
+            <th>Area (ha)</th>
+            <th>Minerals</th>
+            <th>Submitted</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.id) {
+            <tr>
+              <td>{{ row.applicantName }}</td>
+              <td>{{ row.companyName }}</td>
+              <td>{{ row.targetRegion }}</td>
+              <td>{{ row.proposedAreaHectares }}</td>
+              <td class="rec-apr__clamp">{{ row.mineralInterest }}</td>
+              <td>
+                @if (row.submittedAt; as st) {
+                  {{ st | date: 'medium' }}
+                } @else {
+                  —
+                }
+              </td>
+              <td class="rec-apr__actions">
+                <button
+                  type="button"
+                  class="rec-apr__btn rec-apr__btn--ok"
+                  (click)="approve(row)"
+                  [disabled]="actingId() !== null || rejectForId() !== null"
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  class="rec-apr__btn rec-apr__btn--no"
+                  (click)="openReject(row)"
+                  [disabled]="actingId() !== null || rejectForId() !== null"
+                >
+                  Reject
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (rejectForId(); as rid) {
+    <div class="rec-apr__reject-panel">
+      <p class="rec-apr__reject-title">Reject application <code>{{ rid }}</code></p>
+      <label class="rec-apr__reject-label">
+        <span>Reason (required)</span>
+        <textarea
+          class="rec-apr__textarea"
+          rows="3"
+          [ngModel]="rejectNote()"
+          (ngModelChange)="rejectNote.set($event)"
+        ></textarea>
+      </label>
+      <div class="rec-apr__reject-actions">
+        <button
+          type="button"
+          class="rec-apr__btn rec-apr__btn--no"
+          (click)="confirmReject()"
+          [disabled]="actingId() !== null"
+        >
+          Confirm rejection
+        </button>
+        <button type="button" class="rec-apr__btn rec-apr__btn--ghost" (click)="cancelReject()">Cancel</button>
+      </div>
+    </div>
+  }
+</section>

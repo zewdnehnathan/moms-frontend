@@ -1,0 +1,14 @@
+// Global theme tokens — change palette here only.
+:root {
+  --color-primary: #d4af37;
+  --color-secondary: #996515;
+  --color-tertiary: #fcf9f0;
+
+  --color-surface: #ffffff;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5c5c5c;
+
+  --layout-sidebar-width: 16rem;
+  --layout-header-border: 1px solid color-mix(in srgb, var(--color-secondary) 35%, transparent);
+  --layout-sidebar-shadow: 0 1px 0 color-mix(in srgb, var(--color-secondary) 12%, transparent);
+}

@@ -1,0 +1,138 @@
+.rec {
+  padding: 1.5rem 2rem 2rem;
+  max-width: 40rem;
+}
+
+.rec__head {
+  margin-bottom: 1.25rem;
+}
+
+.rec__badge {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.rec__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+
+.rec__lead {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.rec__banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.9rem;
+}
+
+.rec__banner--ok {
+  background: color-mix(in srgb, var(--color-primary) 15%, var(--color-tertiary));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  color: var(--color-text);
+}
+
+.rec__banner--err {
+  background: color-mix(in srgb, #c62828 12%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, #c62828 35%, transparent);
+  color: #5c1010;
+}
+
+.rec__form {
+  margin-top: 0.5rem;
+}
+
+.rec__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+}
+
+.rec__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.rec__field--wide {
+  grid-column: 1 / -1;
+}
+
+.rec__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.rec__input,
+.rec__textarea {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 28%, transparent);
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  &:focus {
+    outline: 2px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
+    outline-offset: 1px;
+  }
+}
+
+.rec__textarea {
+  resize: vertical;
+  min-height: 4rem;
+}
+
+.rec__err {
+  font-size: 0.75rem;
+  color: #a32020;
+}
+
+.rec__actions {
+  margin-top: 1.25rem;
+}
+
+.rec__btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 0.35rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.rec__btn--primary {
+  background: color-mix(in srgb, var(--color-primary) 88%, var(--color-secondary));
+  color: var(--color-surface);
+  border-color: var(--color-secondary);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.03);
+  }
+}
+
+@media (max-width: 640px) {
+  .rec__grid {
+    grid-template-columns: 1fr;
+  }
+}

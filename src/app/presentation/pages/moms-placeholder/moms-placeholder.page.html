@@ -1,0 +1,33 @@
+@if (entry(); as e) {
+  <article class="moms-page">
+    <header class="moms-page__header">
+      <p class="moms-page__badge">MOMS §{{ e.momsRef }}</p>
+      <h1 class="moms-page__title">{{ e.title }}</h1>
+      <p class="moms-page__group">{{ e.groupLabel }}</p>
+    </header>
+
+    <section class="moms-page__panel" aria-label="Placeholder">
+      <p class="moms-page__lead">
+        This screen is a placeholder for the MOMS requirement above. Implement forms, workflows, and
+        integrations according to the Mining Operations and Management System (MOMS) specification.
+      </p>
+      <ul class="moms-page__checklist">
+        <li>Acceptance criteria and roles from MOMS §{{ e.momsRef }}</li>
+        <li>Wire to application use cases and domain ports (clean architecture)</li>
+        <li>Replace this panel with the real UI when the feature is built</li>
+      </ul>
+    </section>
+
+    <p class="moms-page__back">
+      <a routerLink="/" class="moms-page__link">← Back to home</a>
+    </p>
+  </article>
+} @else {
+  <article class="moms-page moms-page--missing">
+    <h1 class="moms-page__title">Page not found</h1>
+    <p class="moms-page__lead">No menu entry matches this URL.</p>
+    <p class="moms-page__back">
+      <a routerLink="/" class="moms-page__link">← Back to home</a>
+    </p>
+  </article>
+}

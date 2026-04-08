@@ -1,0 +1,118 @@
+<div class="shell">
+  <header class="shell__header">
+    <div class="shell__header-inner">
+      <div class="shell__brand">
+        <img
+          class="shell__logo"
+          src="/images/ministry-of-mines-logo.png"
+          width="200"
+          height="72"
+          alt="Ministry of Mines, Federal Democratic Republic of Ethiopia"
+        />
+      </div>
+
+      <div class="shell__search">
+        <label class="shell__sr-only" for="shell-header-search">Search</label>
+        <div class="shell__search-field">
+          <svg class="shell__search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              fill="currentColor"
+              d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+            />
+          </svg>
+          <input
+            id="shell-header-search"
+            class="shell__search-input"
+            type="search"
+            name="q"
+            placeholder="Search licenses, minerals, reports…"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="shell__profile">
+        <button type="button" class="shell__profile-btn" aria-haspopup="menu" aria-expanded="false">
+          <span class="shell__profile-avatar" aria-hidden="true">M</span>
+          <span class="shell__profile-text">
+            <span class="shell__profile-name">Ministry user</span>
+            <span class="shell__profile-role">Officer</span>
+          </span>
+          <svg class="shell__profile-chevron" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M7 10l5 5 5-5z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell__body">
+    <aside class="shell__sidebar">
+      <div class="shell__sidebar-top">
+        <a
+          class="shell__nav-link"
+          routerLink="/"
+          routerLinkActive="shell__nav-link--active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          Home
+        </a>
+      </div>
+
+      <!-- Only this block scrolls; Home stays above, footer stays below -->
+      <nav class="shell__sidebar-menu" aria-label="MOMS sections">
+        @for (group of menuGroups; track group.id) {
+          <details class="shell__menu-group" [open]="groupIsActive(group)">
+            <summary class="shell__menu-summary">{{ group.label }}</summary>
+            <div class="shell__menu-items">
+              @for (item of group.items; track item.slug) {
+                <a
+                  class="shell__nav-link shell__nav-link--nested"
+                  [routerLink]="item.route ?? ['/ops', item.slug]"
+                  routerLinkActive="shell__nav-link--active"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  [title]="item.title"
+                >
+                  {{ item.title }}
+                </a>
+              }
+            </div>
+          </details>
+        }
+      </nav>
+
+      <footer class="shell__sidebar-footer">
+        <div class="shell__sidebar-footer-logos">
+          <img
+            class="shell__footer-logo"
+            src="/images/ministry-of-mines-logo.png"
+            width="40"
+            height="40"
+            alt=""
+            role="presentation"
+          />
+          <img
+            class="shell__footer-logo shell__footer-logo--round"
+            src="/images/addis-ababa-university-logo.png"
+            width="40"
+            height="40"
+            alt=""
+            role="presentation"
+          />
+        </div>
+        <p class="shell__sidebar-footer-copy">
+          <span class="shell__sidebar-footer-line">
+            Developed by <strong>Addis Ababa University</strong>
+          </span>
+          <span class="shell__sidebar-footer-line">
+            in partnership with the <strong>Ministry of Mines</strong>, Federal Democratic Republic of Ethiopia.
+          </span>
+        </p>
+      </footer>
+    </aside>
+
+    <main class="shell__main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

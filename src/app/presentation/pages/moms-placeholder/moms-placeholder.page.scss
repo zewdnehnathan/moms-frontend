@@ -1,0 +1,82 @@
+.moms-page {
+  padding: 1.75rem 2rem 2rem;
+  max-width: 48rem;
+}
+
+.moms-page__header {
+  margin-bottom: 1.25rem;
+}
+
+.moms-page__badge {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.moms-page__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-secondary);
+}
+
+.moms-page__group {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.moms-page__panel {
+  padding: 1.25rem 1.35rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 22%, transparent);
+  background: var(--color-tertiary);
+}
+
+.moms-page__lead {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.moms-page__checklist {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.moms-page__checklist li {
+  margin-bottom: 0.35rem;
+}
+
+.moms-page__back {
+  margin: 1.5rem 0 0;
+}
+
+.moms-page__link {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+.moms-page--missing .moms-page__title {
+  margin-bottom: 0.5rem;
+}
